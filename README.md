@@ -1,37 +1,46 @@
-THIS CODE WAS INITIALLY CREATED BETWEEN 2010-2015 WHILE I WAS ATTENDING GRADUATE SCHOOL AT OREGON STATE UNIVERSITY. A VERSION OF THIS CODE CAN BE FOUND IN MY THESIS HERE: <https://ir.library.oregonstate.edu/concern/graduate_thesis_or_dissertations/xp68kn058>
+<div align="center">
+    <img src="./media/icons/web/icon-256.webp" alt="Eta_Scripts logo" width="200" height="200"/>
+    <h1>Eta_Scripts</h1>
+    <h3><em>Efficient computational chemistry</em></h3>
+</div>
 
-Eta_Scripts
-======
+<p align="center"><img src="./media/banner/banner-1280x714.webp" alt="Eta_Scripts banner" width="100%"/></p>
+
+<p align="center">
+    <strong>Eta_Scripts is a set of command-line utilities and a small Python library for creating and reading computational chemistry job files. The Psientific programs build input geometries and drive quantum-mechanics (QM) jobs, and EtaLib holds the shared atom, structure and numerical routines they use. They cover mapping one molecule onto another, splitting a molecule into fragments, deprotonation, and persistent optimisation and scans:</strong>
+</p>
+
+- `nMAP.py` maps parent structures and child structures onto each other for accelerated QM optimisation, transition state search and ligand design;
+- `nDist-Int-Splitter.py` splits one molecule into every combination of its sections, for distortion-interaction calculations;
+- `nDeprotonate.py` removes every combination of equivalent protons to generate QM input geometries;
+- `nPersistentOTS.py` wraps your QM code to accelerate optimisations, scans and transition state scans.
+
+> **Origin.** This code was initially created between 2010 and 2015 while I was a graduate student at Oregon State University. A version of it is in my [thesis](https://ir.library.oregonstate.edu/concern/graduate_thesis_or_dissertations/xp68kn058). The repository was deleted and then re-uploaded under the same name, and it has since been updated to Python 3.
+
+## Table of Contents
+
+- [Why Eta_Scripts?](#why-eta_scripts)
+- [How is everything organized?](#how-is-everything-organized)
+- [Installation](#installation)
+- [Requirements](#requirements)
+- [Features](#features)
+- [Credits](#credits)
+- [Licence](#licence)
 
 ## Why Eta_Scripts?
 
 These scripts were originally written to assist in creating and reading computational job files.
 
-Credits:
-
-These scripts were written mostly by myself, but I had some help and they deserve recognition:
-
-* O. Maduka Ogba helped with numpy integration and Dist/Angle/Dihedral calculations.
-* Prof. Paul Ha-Yeon Cheong was the inspiration for this project. While in grad school Paul wrote several scripts to assist his research. Most of this project is inspired by those scripts.
-* Joshua J. Kincaid was instrumental in making the z-matrix to xyz conversion possible.
-* The entire PHYC group for their inspiration and support. (Ryne C. Johston, O. Maduka Ogba, Wojtek Rajski, Ommi Pattawong, Lindsay Wills, Daniel Walden, Kevin Snyder, Jacob Buchanan, Ben Hanken, I-Ya Chang)
-
-You may acknowledge the use of the scripts/programs in published material as:
-Thomas J. L. Mustard, O. Maduka Ogba, Paul Ha-Yeon Cheong. unpublished results.
-
-* [Eta_Scripts](http://github.com/tjmustard/Eta_Scripts)
-* [PHYC Group](http://phyc.chem.oregonstate.edu/)
-
-This repository started in ~2014, all the original code is in my [thesis](https://ir.library.oregonstate.edu/concern/graduate_thesis_or_dissertations/xp68kn058) and some updates were made over the years. The repository was deleted/taken down and then reuploaded with the same name. Recently an update to python 3 was made.
-
 ## How is everything organized?
 
-Folder Setup:
+Folder setup:
 
     Eta_Scripts/
      |
       ——> EtaLib/      #Contains the majority of the code functions (core library modules)
           Psientific/  #Computational chemistry utility programs
+          tests/       #Tests for EtaLib
+          media/       #Icon and banner
 
 ## Installation
 
@@ -56,9 +65,9 @@ Folder Setup:
   * Required for computational operations
 * See `requirements.txt` for the complete list of dependencies
 
-# Psientific Code
+## Features
 
-This code was written starting in 2012 during my tenure as a graduate student at Oregon State University and continuing to present.
+The Psientific programs were written starting in 2012 during my tenure as a graduate student at Oregon State University, and they have been maintained since.
 
 ### nMAP.py
 
@@ -293,6 +302,25 @@ Variable|Option|Definition
 ||yes|Allow for an infinite number of minor TSs to be skipped.
 ||no|Do not allow a single minor TS to be skipped. Once the energy goes down nPersistenceOTS will go back to the last geometry and take a smaller step size.
 
+## Credits
+
+These scripts were written mostly by myself, but I had some help and they deserve recognition:
+
+* O. Maduka Ogba helped with numpy integration and Dist/Angle/Dihedral calculations.
+* Prof. Paul Ha-Yeon Cheong was the inspiration for this project. While in grad school Paul wrote several scripts to assist his research. Most of this project is inspired by those scripts.
+* Joshua J. Kincaid was instrumental in making the z-matrix to xyz conversion possible.
+* The entire PHYC group for their inspiration and support. (Ryne C. Johston, O. Maduka Ogba, Wojtek Rajski, Ommi Pattawong, Lindsay Wills, Daniel Walden, Kevin Snyder, Jacob Buchanan, Ben Hanken, I-Ya Chang)
+
+You may acknowledge the use of the scripts/programs in published material as:
+Thomas J. L. Mustard, O. Maduka Ogba, Paul Ha-Yeon Cheong. unpublished results.
+
+* [Eta_Scripts](http://github.com/tjmustard/Eta_Scripts)
+* [PHYC Group](http://phyc.chem.oregonstate.edu/)
+
+## Licence
+
+BSD 3-clause style licence. See [LICENSE](LICENSE).
+
 I hope you like the scripts!
 
-Thomas J L Mustard, Ph.D.
+Thomas J. L. Mustard, Ph.D.
